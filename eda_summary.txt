@@ -1,0 +1,106 @@
+===== 1. ENROLMENTS PER USER =====
+               count   mean   std  min   25%   50%   75%   max
+tier                                                          
+Light (1-4)   2546.0   1.54  0.83  1.0   1.0   1.0   2.0   4.0
+Power (9-16)   454.0  13.41  1.30  9.0  13.0  13.0  14.0  16.0
+  [saved figure] 01_enrolments_per_user.png
+
+===== 2. CATEGORY POPULARITY BY TIER =====
+tier                     Light (1-4)  Power (9-16)
+CourseCategory                                    
+Artificial Intelligence          8.2           8.4
+Business                         8.6           8.2
+Cybersecurity                    8.8           7.8
+Data Science                     8.8           9.4
+Design                           8.9           7.9
+Digital Marketing                8.3           8.0
+Finance                          8.2           9.0
+Machine Learning                 8.5           8.0
+Marketing                        7.7           8.3
+Programming                      7.7           8.3
+Project Management               7.8           8.6
+Web Development                  8.8           8.2
+chi-square category x tier: chi2=14.7, dof=11, p=0.1960
+  [saved figure] 02_category_by_tier.png
+
+===== 3. LEVEL & TYPE BY TIER =====
+tier          Light (1-4)  Power (9-16)
+CourseLevel                            
+Advanced             35.5          34.2
+Beginner             34.7          36.4
+Intermediate         29.7          29.4
+tier        Light (1-4)  Power (9-16)
+CourseType                           
+Free               65.2          63.3
+Paid               34.8          36.7
+chi-square level x tier: chi2=3.1, p=0.2135
+chi-square type x tier: chi2=3.9, p=0.0478
+catalogue level mix (%):
+CourseLevel
+Beginner        35.0
+Advanced        35.0
+Intermediate    30.0
+  [saved figure] 03_level_type_by_tier.png
+
+===== 4. SPEND =====
+tier              Light (1-4)  Power (9-16)
+total      count      2546.00        454.00
+           mean        135.38       1248.13
+           std         198.36        516.83
+           min           0.00          0.78
+           25%           0.00        894.24
+           50%           0.00       1211.72
+           75%         285.05       1578.46
+           max        1263.87       3054.37
+paid_share count      2546.00        454.00
+           mean          0.35          0.37
+           std           0.42          0.12
+           min           0.00          0.07
+           25%           0.00          0.29
+           50%           0.00          0.36
+           75%           1.00          0.46
+           max           1.00          0.71
+total revenue: 911,323.47 | power-tier share: 62.2%
+  [saved figure] 04_paid_share.png
+
+===== 5. RATING vs POPULARITY =====
+Spearman rating vs enrolments: rho=0.281, p=0.029
+Spearman price  vs enrolments: rho=-0.159, p=0.225
+enrolments per course: min=140, median=166, max=196
+  [saved figure] 05_rating_vs_popularity.png
+
+===== 6. DEMOGRAPHICS BY TIER =====
+               count   mean   std   min   25%   50%   75%   max
+tier                                                           
+Light (1-4)   2546.0  24.98  6.04  15.0  20.0  25.0  30.0  35.0
+Power (9-16)   454.0  24.95  6.08  15.0  20.0  25.0  30.0  35.0
+Mann-Whitney age by tier: p=0.9230
+tier    Light (1-4)  Power (9-16)
+Gender                           
+Female         1290           230
+Male           1256           224
+chi-square gender x tier: p=1.0000
+chi-square age band x category (enrolments): p=0.5147
+  [saved figure] 06_demographics.png
+
+===== 7. TIME & PAYMENT METHOD =====
+monthly enrolments: min=762, max=899, CV=0.048
+tier           Light (1-4)  Power (9-16)
+PaymentMethod                           
+Bank Transfer         33.9          32.1
+Credit Card           32.8          33.7
+PayPal                33.3          34.3
+chi-square payment x tier: p=0.1861
+chi-square payment x category: p=0.1513
+  [saved figure] 07_monthly.png
+
+===== 8. IS THERE PREFERENCE SIGNAL? (shuffle test) =====
+learners tested (>=2 enrolments): 1380
+categories per enrolment (diversity)   observed=0.849  random=0.853 +/- 0.003  z=-1.4
+top-category share                     observed=0.394  random=0.390 +/- 0.003  z=+1.1
+top-level share                        observed=0.594  random=0.583 +/- 0.004  z=+2.5
+Interpretation: |z| < 2 means behaviour looks like random choice on that measure.
+
+===== 9. COURSE-PAIR STRUCTURE & LEVEL PROGRESSION =====
+spread of course-pair co-occurrence: observed=4.66  random=5.14 +/- 0.17  z=-2.9  (strongly positive z = real pair structure)
+enrolment order vs course level: Spearman rho=-0.002, p=0.876 (positive = learners progress beginner -> advanced)

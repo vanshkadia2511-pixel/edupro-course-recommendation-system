@@ -1,0 +1,44 @@
+EduPro final data audit
+
+Row counts
+Users: 3000
+Courses: 60
+Transactions: 10000
+Teachers: 60
+
+Integrity checks
+Users: missing=0; duplicates=0; UserID_unique=True
+Courses: missing=0; duplicates=0; CourseID_unique=True
+Transactions: missing=0; duplicates=0; TransactionID_unique=True
+Teachers: missing=0; duplicates=0; TeacherID_unique=True
+Orphan users: 0
+Orphan courses: 0
+Orphan teachers: 0
+Unparseable dates: 0
+Date range: 2025-01-01 to 2025-12-30
+
+Amount and course consistency
+Amount mismatches: 0
+Free rows with Amount>0: 0
+Paid rows with Amount=0: 0
+
+Learner density
+Users with exactly 1 enrolment: 1620
+Users with 2-4 enrolments: 926
+Users with 9-16 enrolments: 454
+Users with 5-8 enrolments: 0
+Users with 2+ enrolments: 1380
+Repeat user-course pairs: 0
+
+Known catalogue anomalies
+Deep Learning: CR00028 | Machine Learning | Paid | 0.78; CR00049 | Artificial Intelligence | Paid | 415.51
+Natural Language Processing: CR00029 | Machine Learning; CR00047 | Artificial Intelligence
+Advanced Python level: Beginner
+Paid courses below 5: CR00028 | Deep Learning | 0.78
+
+Demographics
+Users aged 15-17: 433
+Teacher expertise matching course category: 0.411
+
+PII handling
+Excluded from final outputs: UserName, Email

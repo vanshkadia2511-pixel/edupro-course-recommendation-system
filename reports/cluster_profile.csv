@@ -1,0 +1,4 @@
+cluster,learner_count,mean_age,mean_enrolments,mean_spend,silhouette
+0,426,24.99,2.54,233.52,0.169
+1,500,24.79,2.42,197.64,0.169
+2,454,24.95,13.41,1248.13,0.169

@@ -1,0 +1,192 @@
+
+===== Users =====
+shape: (3000, 5)
+columns/dtypes:
+ UserID        str
+UserName      str
+Age         int64
+Gender        str
+Email         str
+missing values:
+ UserID      0
+UserName    0
+Age         0
+Gender      0
+Email       0
+fully duplicated rows: 0
+numeric summary:
+       count   mean   std   min   25%   50%   75%   max
+Age  3000.0  24.97  6.05  15.0  20.0  25.0  30.0  35.0
+
+===== Teachers =====
+shape: (60, 7)
+columns/dtypes:
+ TeacherID                str
+TeacherName              str
+Age                    int64
+Gender                   str
+Expertise                str
+YearsOfExperience      int64
+TeacherRating        float64
+missing values:
+ TeacherID            0
+TeacherName          0
+Age                  0
+Gender               0
+Expertise            0
+YearsOfExperience    0
+TeacherRating        0
+fully duplicated rows: 0
+numeric summary:
+                    count   mean   std    min    25%    50%    75%    max
+Age                 60.0  38.45  7.70  27.00  32.00  36.50  46.25  50.00
+YearsOfExperience   60.0   6.28  4.72   1.00   3.00   6.00   8.00  24.00
+TeacherRating       60.0   3.12  0.95   1.05   2.49   3.28   3.83   4.97
+
+===== Courses =====
+shape: (60, 8)
+columns/dtypes:
+ CourseID              str
+CourseName            str
+CourseCategory        str
+CourseType            str
+CourseLevel           str
+CoursePrice       float64
+CourseDuration    float64
+CourseRating      float64
+missing values:
+ CourseID          0
+CourseName        0
+CourseCategory    0
+CourseType        0
+CourseLevel       0
+CoursePrice       0
+CourseDuration    0
+CourseRating      0
+fully duplicated rows: 0
+numeric summary:
+                 count   mean     std   min    25%    50%     75%     max
+CoursePrice      60.0  92.99  153.60  0.00   0.00   0.00  133.62  490.90
+CourseDuration   60.0  27.63   16.09  1.20  14.50  28.50   43.01   49.73
+CourseRating     60.0   3.10    1.17  1.13   2.11   3.06    4.10    4.94
+
+===== Transactions =====
+shape: (10000, 7)
+columns/dtypes:
+ TransactionID          str
+UserID                 str
+CourseID               str
+TransactionDate        str
+Amount             float64
+PaymentMethod          str
+TeacherID              str
+missing values:
+ TransactionID      0
+UserID             0
+CourseID           0
+TransactionDate    0
+Amount             0
+PaymentMethod      0
+TeacherID          0
+fully duplicated rows: 0
+numeric summary:
+           count   mean     std  min  25%  50%     75%    max
+Amount  10000.0  91.13  152.06  0.0  0.0  0.0  119.04  490.9
+
+===== KEY CHECKS =====
+Users.UserID unique: True | duplicates: 0
+Courses.CourseID unique: True | duplicates: 0
+Transactions.TransactionID unique: True
+Teachers.TeacherID unique: True
+orphan UserIDs in Transactions: 0
+orphan CourseIDs in Transactions: 0
+orphan TeacherIDs in Transactions: 0
+unparseable dates: 0
+date range: 2025-01-01 00:00:00 -> 2025-12-30 00:00:00
+transactions per month:
+ TransactionDate
+2025-01    833
+2025-02    766
+2025-03    857
+2025-04    831
+2025-05    825
+2025-06    899
+2025-07    826
+2025-08    844
+2025-09    870
+2025-10    762
+2025-11    869
+2025-12    818
+Freq: M
+rows where Amount != CoursePrice: 0
+free-course rows with Amount>0: 0
+paid-course rows with Amount==0: 0
+Paid courses with price < 5 (suspicious):
+    CourseID     CourseName  CoursePrice
+27  CR00028  Deep Learning         0.78
+repeat (UserID, CourseID) pairs: 0
+users with >=1 transaction: 3000 of 3000
+users with NO transactions: 0
+transactions per user:
+ count    3000.00
+mean        3.33
+std         4.35
+min         1.00
+25%         1.00
+50%         1.00
+75%         3.00
+max        16.00
+users with exactly 1 enrolment: 1620 (sparse - affects clustering/recs)
+
+courses per category:
+ CourseCategory
+Programming                5
+Design                     5
+Business                   5
+Marketing                  5
+Data Science               5
+Machine Learning           5
+Cybersecurity              5
+Project Management         5
+Finance                    5
+Artificial Intelligence    5
+Web Development            5
+Digital Marketing          5
+level x type:
+ CourseType    Free  Paid
+CourseLevel             
+Advanced        12     9
+Beginner        14     7
+Intermediate    12     6
+duplicate CourseName across categories:
+    CourseID                   CourseName           CourseCategory
+27  CR00028                Deep Learning         Machine Learning
+48  CR00049                Deep Learning  Artificial Intelligence
+28  CR00029  Natural Language Processing         Machine Learning
+46  CR00047  Natural Language Processing  Artificial Intelligence
+popularity: most/least enrolled courses
+             n                 CourseName
+CourseID                                
+CR00021   196  Data Analysis with Python
+CR00058   194      Social Media Strategy
+CR00025   192       Statistical Analysis
+CR00056   148         Google Ads Mastery
+CR00046   140           AI for Beginners
+CR00057   140         SEO for E-commerce
+
+age distribution:
+ count    3000.00
+mean       24.97
+std         6.05
+min        15.00
+25%        20.00
+50%        25.00
+75%        30.00
+max        35.00
+minors (<18): 433
+gender:
+ Gender
+Female    1520
+Male      1480
+
+PII columns to EXCLUDE from modelling/app/paper: ['UserName', 'Email']

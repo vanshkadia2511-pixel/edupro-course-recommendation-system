@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Original PII-bearing source exports
+/datasets/
+
+# Secrets and local configuration
+.env
+*.pem
+*.key
+
+# OS/editor files
+.DS_Store
+.vscode/

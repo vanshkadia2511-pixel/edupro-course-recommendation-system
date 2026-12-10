@@ -1,0 +1,13 @@
+EduPro chronological recommender evaluation
+
+Protocol: hold out each eligible learner's latest enrolment; use only events
+strictly before its date for both learner history and global popularity.
+Eligibility: at least three total enrolments and at least two on earlier dates.
+Candidates already taken by that learner are excluded.
+Confidence labels are descriptive, not calibrated probabilities.
+
+                model  cutoff  users_evaluated  hit_rate  mean_reciprocal_rank
+           Popularity       5              766  0.113577              0.048803
+           Popularity      10              766  0.203655              0.059734
+Category-personalized       5              766  0.105744              0.051697
+Category-personalized      10              766  0.216710              0.066263

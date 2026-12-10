@@ -11,7 +11,7 @@
 | README | Complete |
 | Paper / report | Complete; report outline created |
 | Executive summary | Complete |
-| GitHub repo public | Not Started |
+| GitHub repo public | Complete |
 | App deployed | Not Started |
 | Video A | Not Started |
 | Video B | Not Started |

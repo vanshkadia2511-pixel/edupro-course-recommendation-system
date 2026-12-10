@@ -2,6 +2,8 @@
 
 EduPro is a PII-safe educational analytics project that combines learner segmentation with confidence-aware course recommendations.
 
+Public repository: https://github.com/vanshkadia2511-pixel/edupro-course-recommendation-system
+
 ## Project highlights
 
 - Audited 3,000 learner records and transaction data.

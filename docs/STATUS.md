@@ -17,6 +17,9 @@
 | Video B | Not Started |
 | explain_my_project.md + cheat sheet | Complete |
 | All 5 links public | Not Started |
+| Submission README and data guide | Complete |
+| Public project report (Markdown) | Complete |
+| App screenshots | Complete |
 
 ## Phase 1 checkpoint
 

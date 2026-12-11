@@ -1,51 +1,65 @@
 # EduPro Student Course Recommendation System
 
-EduPro is a PII-safe educational analytics project that combines learner segmentation with confidence-aware course recommendations.
+EduPro is a PII-safe student course analytics and recommendation project. It audits 10,000 course transactions, creates repeat-learner clusters, and offers confidence-aware course recommendations through a Streamlit app.
 
-Public repository: https://github.com/vanshkadia2511-pixel/edupro-course-recommendation-system
+The project solves the problem of demonstrating useful course recommendations while an enrolment history is sparse and much of the learner preference signal is weak. It keeps personal identifiers out of processed data and clearly separates descriptive clustering from individual learner prediction.
 
-## Project highlights
+## Implemented features
 
-- Audited 3,000 learner records and transaction data.
-- Removed names, email addresses, and teacher data from learner modelling.
-- Generated PII-free learner features and repeat-learner clusters.
-- Built a category-personalized recommender with a popularity fallback for sparse histories.
-- Evaluated recommendations with chronological holdouts, hit rate, and mean reciprocal rank.
+- Audits data quality, missing values, duplicate records and orphan IDs.
+- Produces PII-free learner features and repeat-learner clusters.
+- Recommends three to ten unseen courses.
+- Uses category history for repeat learners and popularity fallback for sparse histories.
+- Labels sparse-history recommendations as low confidence.
+- Displays learner age and gender context without names or email addresses.
+- Provides chronological holdout metrics and saved evaluation outputs.
 
-## Streamlit app
+## Technology stack
 
-The app lets you:
+- **Python 3.14**: runs the analysis, modelling and app code.
+- **pandas**: loads and joins CSV data.
+- **NumPy**: supports numerical feature processing.
+- **scikit-learn**: standardizes features and builds K-means clusters.
+- **SciPy**: supports the audit and statistical analysis.
+- **Matplotlib**: creates saved EDA and model figures.
+- **Streamlit**: provides the interactive web app.
+- **pytest**: runs focused automated tests.
 
-- Select a learner by ID without displaying personal identifiers.
-- View enrolment history.
-- Generate 3 to 10 unseen course recommendations.
-- Understand recommendation confidence.
-- Inspect clustering and offline recommender evidence.
+## Folder map
 
-Start the app:
+- `app/`: Streamlit application.
+- `data/raw/`: public raw CSV inputs without names or emails.
+- `data/processed/`: PII-free processed outputs.
+- `src/`: feature engineering, clustering and recommender code.
+- `scripts/`: data audit and reproduction scripts.
+- `tests/`: feature and recommender tests.
+- `reports/`: metrics, profiles and saved figures.
+- `docs/`: project report, screenshots and project notes.
+- `.streamlit/`: Streamlit server settings.
+
+## Installation
+
+The project was verified with the included `.venv` on Windows.
 
 ```powershell
-& '.\.venv\Scripts\python.exe' -m streamlit run app/app.py --server.headless true --server.port 8501
-```
-
-Open `http://localhost:8501`.
-
-## Setup
-
-```powershell
-python -m venv .venv
 & '.\.venv\Scripts\python.exe' -m pip install -r requirements.txt
 ```
 
-The project is designed to use the fixed reproducibility seed `2026`.
+## Running the app
 
-## Test
+```powershell
+& '.\.venv\Scripts\python.exe' -m streamlit run app/app.py --server.headless true --server.address 127.0.0.1 --server.port 8501
+```
+
+Open `http://127.0.0.1:8501`.
+
+## Running tests
 
 ```powershell
 & '.\.venv\Scripts\python.exe' -m pytest -q
 ```
 
-## Reproduce modelling outputs
+## Reproducing reports
 
 ```powershell
 & '.\.venv\Scripts\python.exe' scripts/02_final_audit.py
@@ -54,27 +68,39 @@ The project is designed to use the fixed reproducibility seed `2026`.
 & '.\.venv\Scripts\python.exe' src/recommender.py
 ```
 
-## Results
+## Environment variables and data
 
-The repeat-learner clustering result has a silhouette score of approximately `0.169`, so cluster separation is weak and should not be presented as a strong learner taxonomy.
+No environment variables are required. `.env.example` documents this explicitly.
 
-In chronological holdout evaluation across 766 eligible learners, the category-personalized recommender achieved:
+The project uses CSV files and has no database. See [data/README.md](data/README.md) for file definitions.
 
-- `10.57%` hit rate at cutoff 5.
-- `21.67%` hit rate at cutoff 10.
+## Demo access
 
-These figures are offline predictive evidence, not guarantees of individual learner outcomes.
+No credentials are required. Select a learner ID in the app, choose three to ten recommendations, open Learning history, and open Model evidence.
 
-## Repository structure
+Public deployment: Not yet publicly available. Streamlit Community Cloud authorization is required before the URL can be verified.
 
-- `app/`: Streamlit application.
-- `src/`: Feature engineering, clustering, and recommender code.
-- `scripts/`: Data audit scripts.
-- `tests/`: Feature and recommender tests.
-- `data/processed/`: PII-free processed data.
-- `reports/`: Evaluation metrics and profiles.
-- `docs/`: Project decisions and status records.
+## Real results
+
+- The repeat-learner clustering silhouette score is approximately `0.169`, so the clusters are weak and descriptive.
+- Chronological holdout evaluation covered 766 eligible learners.
+- Category-personalized recommendations achieved `21.67%` hit rate at cutoff 10, compared with `20.37%` for popularity.
+- The category-personalized mean reciprocal rank at cutoff 10 was `0.066`.
+
+## Limitations
+
+- The preference signal is weak and close to random in several analyses.
+- Cluster labels are not reliable learner identities.
+- Offline hit-rate results are not guarantees of real learner outcomes.
+- The app has no database, authentication or live production tracking.
+- Public deployment and both submission videos are not complete until their URLs have been added and independently verified.
 
 ## Responsible use
 
-The app uses learner IDs, age, gender, and course history but does not display names or email addresses. Recommendations are advisory and include explicit low-confidence fallback messaging for learners with sparse histories.
+Recommendations are advisory. Sparse histories are explicitly labeled low confidence. Names and email addresses are excluded from public app and processed outputs.
+
+## Author
+
+Vansh Kadia
+
+Built with AI assistance; all decisions reviewed by me.

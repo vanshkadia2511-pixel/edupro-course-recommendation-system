@@ -1,4 +1,5 @@
 from pathlib import Path
+import sys
 
 import pandas as pd
 from sklearn.cluster import KMeans
@@ -8,6 +9,8 @@ from sklearn.preprocessing import StandardScaler
 
 SEED = 2026
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 
 def cluster_repeat_learners(features: pd.DataFrame, k: int = 3) -> tuple[pd.DataFrame, pd.DataFrame]:

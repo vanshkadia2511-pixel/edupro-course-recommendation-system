@@ -93,7 +93,7 @@ Public deployment: https://vanshkadia2511-pixel-edupro-course-recommendation-app
 - Cluster labels are not reliable learner identities.
 - Offline hit-rate results are not guarantees of real learner outcomes.
 - The app has no database, authentication or live production tracking.
-- Public deployment and both submission videos are not complete until their URLs have been added and independently verified.
+- Public deployment is complete and verified. Any remaining submission-video links do not affect the application or repository.
 
 ## Responsible use
 

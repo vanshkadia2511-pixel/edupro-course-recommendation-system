@@ -17,6 +17,9 @@ def load_data() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]
     courses = pd.read_csv(ROOT / "data" / "raw" / "Courses.csv")
     transactions = pd.read_csv(ROOT / "data" / "raw" / "Transactions.csv")
     clusters = pd.read_csv(ROOT / "data" / "processed" / "learner_clusters.csv")
+    users["UserID"] = users["UserID"].astype(str)
+    transactions["UserID"] = transactions["UserID"].astype(str)
+    clusters["UserID"] = clusters["UserID"].astype(str)
     return users, courses, transactions, clusters
 
 

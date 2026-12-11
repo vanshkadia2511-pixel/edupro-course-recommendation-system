@@ -12,7 +12,7 @@
 | Paper / report | Complete; report outline created |
 | Executive summary | Complete |
 | GitHub repo public | Complete |
-| App deployed | Not Started |
+| App deployed | Complete |
 | Video A | Not Started |
 | Video B | Not Started |
 | explain_my_project.md + cheat sheet | Complete |

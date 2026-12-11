@@ -78,7 +78,7 @@ The project uses CSV files and has no database. See [data/README.md](data/README
 
 No credentials are required. Select a learner ID in the app, choose three to ten recommendations, open Learning history, and open Model evidence.
 
-Public deployment: Not yet publicly available. Streamlit Community Cloud authorization is required before the URL can be verified.
+Public deployment: https://vanshkadia2511-pixel-edupro-course-recommendation-appapp-9pbtht.streamlit.app/
 
 ## Real results
 

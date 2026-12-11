@@ -144,8 +144,9 @@ def main() -> None:
 
     document.add_heading("13. Deployment", level=1)
     document.add_paragraph(
-        "The application currently runs locally. No public deployment URL is claimed "
-        "until it has been independently verified."
+        "The application is publicly deployed at "
+        "https://vanshkadia2511-pixel-edupro-course-recommendation-appapp-9pbtht.streamlit.app/"
+        " and was verified to render the learner and recommendation workflow."
     )
 
     document.add_heading("14. Conclusion", level=1)

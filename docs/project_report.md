@@ -138,7 +138,7 @@ The app was also started locally and HTTP readiness returned `200` at `http://12
 
 ## 13. Deployment
 
-The app currently runs locally and can be started with the exact command in the README. Streamlit Community Cloud deployment was selected, but the public URL is not yet verified because GitHub/Streamlit authorization must be completed in the account owner's browser.
+The app is publicly deployed at https://vanshkadia2511-pixel-edupro-course-recommendation-appapp-9pbtht.streamlit.app/ and is independently accessible without authentication. It was verified with HTTP `200` and the deployed interface rendered the learner selection and recommendation workflow.
 
 No credentials or environment variables are required.
 
@@ -149,7 +149,7 @@ No credentials or environment variables are required.
 | GitHub repository | Public; complete |
 | Project README | Complete |
 | Project report | Complete as public Markdown |
-| Public deployment | Needs Verification |
+| Public deployment | Complete |
 | Video A: deployed project demo | Not Started |
 | Video B: Unified Mentor experience | Not Started |
 

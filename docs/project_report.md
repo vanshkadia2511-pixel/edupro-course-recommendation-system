@@ -34,6 +34,7 @@ No database is used. Data is stored in CSV files under `data/`.
 - Low-confidence popularity fallback for learners with fewer than two enrolments.
 - Provisional category-personalized ranking for repeat learners.
 - Learning history tab with course name, category, level and transaction date.
+- Suggested learning-path sequence based on Beginner, Intermediate and Advanced recommendations.
 - Offline model evidence tab with saved holdout metrics.
 
 ## 6. Technology stack
@@ -87,17 +88,18 @@ Database design is not applicable: data is stored in CSV files, with no database
 
 ## 9. Segmentation and recommender results
 
-Repeat learner features were standardized and grouped with fixed seed `2026`. The resulting three-cluster model had a silhouette score of approximately `0.169`, indicating weak separation. The clusters are presented as descriptive groups, not reliable learner identities.
+Repeat learner features were standardized and grouped with fixed seed `2026`. The resulting three-cluster model had a silhouette score of approximately `0.195`, indicating weak separation. Hierarchical validation at k=3 produced a silhouette score of approximately `0.175`. Cluster inertia and silhouette values were also saved for k=2 through k=6. The clusters are presented as descriptive groups, not reliable learner identities.
 
 The chronological evaluator held out the latest eligible enrolment and used only earlier events for history and popularity.
 
 The saved 766-user holdout report contains:
 
-- Popularity hit rate at cutoff 5: `11.36%`.
-- Popularity hit rate at cutoff 10: `20.37%`.
-- Category-personalized hit rate at cutoff 5: `10.57%`.
-- Category-personalized hit rate at cutoff 10: `21.67%`.
-- Category-personalized mean reciprocal rank at cutoff 10: `0.066`.
+- Popularity hit rate at cutoff 5: `9.53%`.
+- Popularity hit rate at cutoff 10: `18.67%`.
+- Category-personalized hit rate at cutoff 5: `9.79%`.
+- Category-personalized hit rate at cutoff 10: `22.06%`.
+- Category-personalized precision@10: `0.0221`.
+- Category-personalized mean reciprocal rank at cutoff 10: `0.063`.
 
 These are offline predictive values, not real-world outcome guarantees.
 

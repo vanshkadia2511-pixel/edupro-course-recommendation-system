@@ -24,3 +24,19 @@ def test_processed_feature_output_has_expected_shape():
     assert len(output) == 3000
     assert "UserName" not in output.columns
     assert "Email" not in output.columns
+
+
+def test_brief_learner_features_are_present():
+    features = build_features(ROOT / "data" / "raw")
+    required = {
+        "enrolment_count",
+        "average_courses_per_category",
+        "average_spend",
+        "enrollment_frequency",
+        "preferred_category",
+        "preferred_level",
+        "average_course_rating",
+        "category_diversity",
+        "learning_depth_index",
+    }
+    assert required.issubset(features.columns)

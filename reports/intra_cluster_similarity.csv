@@ -1,0 +1,4 @@
+cluster,learner_count,mean_cosine_similarity
+0,482,0.4204
+1,444,0.4218
+2,454,0.7714

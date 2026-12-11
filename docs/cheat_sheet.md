@@ -20,15 +20,16 @@ Learner choices look mostly near-random. Shuffle tests were close to random for 
 
 ## Segmentation
 
-Repeat learners were standardized and grouped with K-means using seed `2026`. The silhouette score was approximately `0.169`, indicating weak separation. The clusters are descriptive, not definitive learner identities.
+Repeat learners were standardized and grouped with K-means using seed `2026`. The silhouette score was approximately `0.195`, indicating weak separation. The clusters are descriptive, not definitive learner identities.
 
 ## Recommender
 
 A chronological holdout evaluated 766 eligible learners:
 
-- Popularity at cutoff 10: `20.37%` hit rate
-- Category-personalized at cutoff 10: `21.67%` hit rate
-- Category-personalized MRR: `0.066`
+- Popularity at cutoff 10: `18.67%` hit rate
+- Category-personalized at cutoff 10: `22.06%` hit rate
+- Category-personalized precision@10: `0.0221`
+- Category-personalized MRR: `0.063`
 
 For learners with fewer than two enrolments, the app uses popularity and labels results low confidence.
 

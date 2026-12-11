@@ -34,8 +34,8 @@ Suggested length: 3-5 minutes.
    - Open the tab and explain one visible course history.
 6. **Model evidence**
    - Report 766 learners in the chronological holdout.
-   - State the cutoff-10 result: popularity `20.37%` and category-personalized `21.67%`.
-   - State the weak cluster silhouette result of approximately `0.169`.
+   - State the cutoff-10 result: popularity `18.67%` and category-personalized `22.06%`.
+   - State the weak cluster silhouette result of approximately `0.195`.
 7. **How it was built**
    - Briefly explain the CSV audit, PII-free features, K-means clustering and chronological evaluation.
 8. **Honest limit**

@@ -93,3 +93,19 @@ def test_evaluation_uses_strictly_prior_history_and_popularity():
     assert not {"A", "B"}.intersection(predictions.iloc[0]["popularity_top_10"])
     assert not {"A", "B"}.intersection(predictions.iloc[0]["personalized_top_10"])
     assert set(metrics["model"]) == {"Popularity", "Category-personalized"}
+
+
+def test_evaluation_reports_precision_and_category_match_proxy():
+    courses = sample_courses()
+    transactions = pd.DataFrame(
+        [
+            ("u1", "A", "2025-01-01", "t1"),
+            ("u1", "B", "2025-01-02", "t2"),
+            ("u1", "D", "2025-01-04", "t3"),
+        ],
+        columns=["UserID", "CourseID", "TransactionDate", "TransactionID"],
+    )
+
+    metrics, _ = evaluate_recommender(transactions, courses, cutoffs=(1,))
+
+    assert {"precision_at_k", "category_match_lift_proxy"}.issubset(metrics.columns)

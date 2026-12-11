@@ -6,7 +6,7 @@
 | Features | Complete |
 | Segmentation | Complete; weak separation recorded |
 | Recommender | Complete; chronological holdout evaluation regenerated |
-| Tests | Complete; 5 tests passing |
+| Tests | Complete; 9 tests passing |
 | Streamlit app | Complete; local at http://localhost:8501 |
 | README | Complete |
 | Paper / report | Complete; report outline created |
@@ -34,6 +34,6 @@
 ## Current implementation checkpoint
 
 - PII-free learner features generated at `data/processed/learner_features.csv`.
-- Repeat-learner clusters generated at `data/processed/learner_clusters.csv`; silhouette score is 0.169.
+- Repeat-learner clusters generated at `data/processed/learner_clusters.csv`; silhouette score is 0.195.
 - Cluster profile saved at `reports/cluster_profile.csv`.
 - Recommender implementation and chronological holdout evaluation are underway.

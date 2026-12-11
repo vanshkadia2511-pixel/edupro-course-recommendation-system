@@ -31,7 +31,7 @@
 
 - Describe PII-free learner features.
 - Explain repeat-learner filtering and standardized K-means inputs.
-- Report the three-cluster profile and silhouette score `0.169`.
+- Report the three-cluster profile and silhouette score `0.195`, plus hierarchical validation and k=2–6 comparisons.
 - State that the clusters are weak and should not be interpreted as definitive identities.
 
 ## 6. Recommender

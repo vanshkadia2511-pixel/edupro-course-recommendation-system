@@ -6,8 +6,8 @@ Eligibility: at least three total enrolments and at least two on earlier dates.
 Candidates already taken by that learner are excluded.
 Confidence labels are descriptive, not calibrated probabilities.
 
-                model  cutoff  users_evaluated  hit_rate  mean_reciprocal_rank
-           Popularity       5              766  0.113577              0.048803
-           Popularity      10              766  0.203655              0.059734
-Category-personalized       5              766  0.105744              0.051697
-Category-personalized      10              766  0.216710              0.066263
+                model  cutoff  users_evaluated  hit_rate  precision_at_k  mean_reciprocal_rank  category_match_lift_proxy
+           Popularity       5              766  0.095300        0.019060              0.040187                   0.085640
+           Popularity      10              766  0.186684        0.018668              0.052061                   0.084204
+Category-personalized       5              766  0.097911        0.019582              0.046693                   0.071018
+Category-personalized      10              766  0.220627        0.022063              0.062665                   0.074021

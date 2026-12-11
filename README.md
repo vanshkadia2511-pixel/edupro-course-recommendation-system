@@ -82,10 +82,10 @@ Public deployment: Not yet publicly available. Streamlit Community Cloud authori
 
 ## Real results
 
-- The repeat-learner clustering silhouette score is approximately `0.169`, so the clusters are weak and descriptive.
+- The repeat-learner K-means silhouette score is approximately `0.195`, so the three-cluster result is weak and descriptive.
 - Chronological holdout evaluation covered 766 eligible learners.
-- Category-personalized recommendations achieved `21.67%` hit rate at cutoff 10, compared with `20.37%` for popularity.
-- The category-personalized mean reciprocal rank at cutoff 10 was `0.066`.
+- Category-personalized recommendations achieved `22.06%` hit rate at cutoff 10, compared with `18.67%` for popularity.
+- The category-personalized precision@10 was `0.0221` and mean reciprocal rank was `0.063`.
 
 ## Limitations
 

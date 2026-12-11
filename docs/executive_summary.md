@@ -22,15 +22,16 @@ Learner behaviour shows limited preference structure. Shuffle tests for repeat l
 
 Demographic variables do not explain the light/power tier distinction: age and gender distributions are nearly identical. The 454 high-activity learners account for 62.2% of recorded revenue, but revenue concentration should not be interpreted as evidence of distinct learning preferences.
 
-A repeat-learner K-means model produced three groups, but silhouette separation was approximately `0.169`. The clusters are therefore descriptive rather than strong, validated learner segments.
+A repeat-learner K-means model produced three groups, with silhouette separation approximately `0.195`. The clusters are therefore descriptive rather than strong, validated learner segments.
 
 ## Recommendation findings
 
 The recommender compares category-personalized rankings with a global popularity baseline using chronological holdout events for 766 eligible learners.
 
-- Popularity hit rate: 20.37% at cutoff 10.
-- Category-personalized hit rate: 21.67% at cutoff 10.
-- Category-personalized MRR: 0.066.
+- Popularity hit rate: 18.67% at cutoff 10.
+- Category-personalized hit rate: 22.06% at cutoff 10.
+- Category-personalized precision@10: 0.0221.
+- Category-personalized MRR: 0.063.
 - Learners with fewer than two enrolments receive a popularity fallback labelled low confidence.
 
 The category-personalized model provides a modest improvement over popularity, but the gain is small and the data offers limited basis for individual preference claims.

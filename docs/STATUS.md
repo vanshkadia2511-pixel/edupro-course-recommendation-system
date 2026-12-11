@@ -20,6 +20,9 @@
 | Submission README and data guide | Complete |
 | Public project report (Markdown) | Complete |
 | App screenshots | Complete |
+| Pinned requirements and environment template | Complete |
+| Secret and public PII scan | Completed |
+| Video recording guidance | Complete |
 
 ## Phase 1 checkpoint
 

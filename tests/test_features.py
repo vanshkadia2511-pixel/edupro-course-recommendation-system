@@ -4,7 +4,6 @@ import pandas as pd
 
 from src.features import build_features
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -14,7 +13,8 @@ def test_feature_table_is_complete_and_pii_free():
     assert len(features) == 3000
     assert features["UserID"].is_unique
     assert features["enrolment_count"].sum() == 10000
-    assert set(["UserName", "Email", "TeacherID", "PaymentMethod"]).isdisjoint(features.columns)
+    assert {"UserName", "Email", "TeacherID", "TeacherName", "PaymentMethod"}.isdisjoint(features.columns)
+    assert "advanced_share" not in features.columns
     assert features[["UserID", "Age", "Gender", "enrolment_count", "total_spend"]].notna().all().all()
 
 

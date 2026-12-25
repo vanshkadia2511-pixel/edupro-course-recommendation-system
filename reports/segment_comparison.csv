@@ -1,0 +1,4 @@
+cluster,learner_count,learner_share_pct,mean_age,median_enrolments,mean_enrolments,median_spend,mean_spend,paid_share_pct,mean_rating,beginner_share_pct,intermediate_share_pct,advanced_share_pct,mean_depth_ratio,intra_cluster_cosine_sim,top_categories
+0,366,26.52,25.45,2.0,2.48,415.51,434.97,60.5,3.06,38.1,35.6,26.2,0.382,0.358,"Artificial Intelligence (19.7%), Project Management (12.6%), Business (11.5%)"
+1,562,40.72,24.53,2.0,2.51,0.0,69.64,17.4,3.22,32.7,25.2,42.1,0.537,0.3183,"Design (11.9%), Web Development (11.7%), Marketing (10.8%)"
+2,452,32.75,24.92,13.0,13.42,1213.69,1253.57,36.9,3.12,36.4,29.4,34.2,0.484,0.6878,"Data Science (9.3%), Finance (8.9%), Project Management (8.7%)"

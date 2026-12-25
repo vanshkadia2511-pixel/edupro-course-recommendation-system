@@ -1,21 +1,27 @@
+import sys
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.features import parse_transaction_dates
+
 RAW = ROOT / "data" / "raw"
 REPORT = ROOT / "reports" / "data_audit_report.txt"
 PROCESSED = ROOT / "data" / "processed"
 
 
 def main() -> None:
-    users = pd.read_csv(RAW / "Users.csv")
-    courses = pd.read_csv(RAW / "Courses.csv")
-    transactions = pd.read_csv(RAW / "Transactions.csv")
-    teachers = pd.read_csv(RAW / "Teachers.csv")
+    users = pd.read_csv(RAW / "Users.csv", encoding="utf-8-sig")
+    courses = pd.read_csv(RAW / "Courses.csv", encoding="utf-8-sig")
+    transactions = pd.read_csv(RAW / "Transactions.csv", encoding="utf-8-sig")
+    teachers = pd.read_csv(RAW / "Teachers.csv", encoding="utf-8-sig")
 
-    transactions["TransactionDate"] = pd.to_datetime(
-        transactions["TransactionDate"], dayfirst=True, errors="coerce"
+    transactions["TransactionDate"] = parse_transaction_dates(
+        transactions["TransactionDate"]
     )
 
     lines = ["EduPro final data audit", ""]
@@ -87,10 +93,27 @@ def main() -> None:
         f"{row.CourseID} | {row.CourseCategory}"
         for row in nlp.itertuples()
     ))
-    advanced_python = courses[courses["CourseName"] .eq("Advanced Python")]
-    if not advanced_python.empty:
-        row = advanced_python.iloc[0]
-        lines.append(f"Advanced Python level: {row['CourseLevel']}")
+    title_level_mismatches = courses.loc[
+        (
+            courses["CourseName"].str.contains(r"\bBeginner(?:s)?\b", case=False, na=False)
+            & courses["CourseLevel"].ne("Beginner")
+        )
+        | (
+            courses["CourseName"].str.contains(r"\bAdvanced\b", case=False, na=False)
+            & courses["CourseLevel"].ne("Advanced")
+        )
+        | (
+            courses["CourseName"].str.contains(r"\bIntermediate\b", case=False, na=False)
+            & courses["CourseLevel"].ne("Intermediate")
+        )
+    ]
+    lines.append(
+        "Title-vs-level mismatches: "
+        + "; ".join(
+            f"{row.CourseID} | {row.CourseName} | {row.CourseLevel}"
+            for row in title_level_mismatches.itertuples()
+        )
+    )
 
     suspicious_paid = courses[
         (courses["CourseType"] == "Paid") & (courses["CoursePrice"] < 5)
@@ -114,7 +137,7 @@ def main() -> None:
     lines.append(f"Teacher expertise matching course category: {teacher_category_match:.3f}")
 
     lines.extend(["", "PII handling"])
-    lines.append("Excluded from final outputs: UserName, Email")
+    lines.append("Excluded from final outputs: UserName, Email, TeacherName, PaymentMethod")
 
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -31,12 +31,12 @@
 
 - Describe PII-free learner features.
 - Explain repeat-learner filtering and standardized K-means inputs.
-- Report the three-cluster profile and silhouette score `0.195`, plus hierarchical validation and k=2–6 comparisons.
+- Report the three-cluster profile and silhouette score `0.109` (24 non-redundant core features; redundancy comparison `0.189` full vs `0.109` core), plus hierarchical validation (`0.101`), seed stability (mean ARI `0.991`), and k=2–6 comparisons.
 - State that the clusters are weak and should not be interpreted as definitive identities.
 
 ## 6. Recommender
 
-- Define the popularity and category-personalized baselines.
+- Define the uniform-random (expected), rating, popularity, and category-personalized baselines.
 - Explain chronological holdout construction and seen-course exclusion.
 - Report 766 eligible learners, hit rate and MRR at cutoffs 5 and 10.
 - Explain the low-confidence path for sparse histories.

@@ -55,3 +55,11 @@ Ask the owner to answer these after reading the review:
 - There are 1,620 single-enrolment users, 926 users with 2-4 enrolments, 454 users with 9-16 enrolments and no users with 5-8 enrolments.
 - The processed user table contains only `UserID`, `Age` and `Gender`; `UserName` and `Email` remain in ignored raw data only.
 - Teacher expertise matches course category on 41.1% of transactions.
+
+## Audit remediation update
+
+- `scripts/02_eda.py` now uses `SEED = 2026`, `500` shuffle and co-occurrence repetitions, dynamic catalogue sizing, strict date parsing, repo-root paths, and non-overlapping legends.
+- `scripts/02_final_audit.py` now detects all title-vs-level mismatches (`CR00004` and `CR00053`) and lists `UserName, Email, TeacherName, PaymentMethod` as excluded.
+- `src/features.py` replaced the telescoping `learning_depth_index` with OLS linear slope, removed duplicate `advanced_share`, and replaced alphabetical `idxmax` tie-breaking with explicit `"Tie"` labels.
+- `src/modeling.py` excludes redundant activity counts (`distinct_courses`, `category_diversity`, `average_courses_per_category`) by default (core `k=3` silhouette `0.109` vs full `0.189`, ARI `0.970`), fixes largest-remainder percentage rounding to sum to `100.00%`, and renames `confidence` to `segment_status`.
+- `src/recommender.py` adds `Uniform-random (expected)` and `Rating` baselines, renames `category_match_lift_proxy` to `category_match_rate`, vectorizes bootstrap uncertainty, and guards `limit < 0`, `TransactionID`, `NaN` clusters, and `learner_profiles` indexing.

@@ -5,9 +5,30 @@ strictly before its date for both learner history and global popularity.
 Eligibility: at least three total enrolments and at least two on earlier dates.
 Candidates already taken by that learner are excluded.
 Confidence labels are descriptive, not calibrated probabilities.
+category_match_rate is raw mean category overlap (not lift); depleted top
+categories naturally lower expected overlap under random unseen draws.
 
-                model  cutoff  users_evaluated  hit_rate  precision_at_k  mean_reciprocal_rank  category_match_lift_proxy
-           Popularity       5              766  0.095300        0.019060              0.040187                   0.085640
-           Popularity      10              766  0.186684        0.018668              0.052061                   0.084204
-Category-personalized       5              766  0.097911        0.019582              0.046693                   0.071018
-Category-personalized      10              766  0.220627        0.022063              0.062665                   0.074021
+                    model  cutoff  users_evaluated  hit_rate  precision_at_k  mean_reciprocal_rank  category_match_rate
+Uniform-random (expected)       5              766  0.097645        0.019529              0.044591             0.085426
+Uniform-random (expected)      10              766  0.195290        0.019529              0.057200             0.085426
+                   Rating       5              766  0.090078        0.018016              0.039861             0.080157
+                   Rating      10              766  0.174935        0.017493              0.050777             0.081462
+               Popularity       5              766  0.113577        0.022715              0.048803             0.097389
+               Popularity      10              766  0.203655        0.020366              0.059734             0.089164
+    Category-personalized       5              766  0.105744        0.021149              0.051697             0.077023
+    Category-personalized      10              766  0.216710        0.021671              0.066263             0.073890
+
+Paired hit-rate uncertainty (Category-personalized minus Popularity, cutoff 10)
+ cutoff  users_evaluated  difference  ci_lower  ci_upper  personalized_only_hits  popularity_only_hits  two_sided_p_value
+     10              766    0.013055 -0.022193  0.049608                     107                    97           0.528715
+
+Repeated calendar temporal splits
+split_date  cutoff  users_evaluated  random_expected_hit_rate  popularity_hit_rate  personalized_hit_rate  difference
+2025-03-01       5              330                  0.087514             0.115152               0.081818   -0.033333
+2025-03-01      10              330                  0.175029             0.233333               0.169697   -0.063636
+2025-06-01       5              568                  0.090861             0.080986               0.070423   -0.010563
+2025-06-01      10              568                  0.181723             0.149648               0.144366   -0.005282
+2025-09-01       5              617                  0.094984             0.108590               0.084279   -0.024311
+2025-09-01      10              617                  0.189968             0.207455               0.188006   -0.019449
+2025-12-01       5              382                  0.100912             0.123037               0.107330   -0.015707
+2025-12-01      10              382                  0.201825             0.225131               0.217277   -0.007853

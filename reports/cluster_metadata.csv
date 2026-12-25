@@ -1,0 +1,4 @@
+cluster,learner_count,learner_percentage,mean_age,median_enrolments,mean_enrolments,median_spend,mean_spend,silhouette,profile_type,revenue_tier_source
+0,366,26.52,25.45,2.0,2.48,415.51,434.97,0.109,learned_repeat_learner_segment,not_used
+1,562,40.73,24.53,2.0,2.51,0.0,69.64,0.109,learned_repeat_learner_segment,not_used
+2,452,32.75,24.92,13.0,13.42,1213.69,1253.57,0.109,learned_repeat_learner_segment,not_used

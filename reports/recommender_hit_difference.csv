@@ -1,0 +1,2 @@
+cutoff,users_evaluated,difference,ci_lower,ci_upper,personalized_only_hits,popularity_only_hits,two_sided_p_value
+10,766,0.013054830287206266,-0.022193211488250653,0.04960835509138381,107,97,0.5287148701164905

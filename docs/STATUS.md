@@ -2,38 +2,35 @@
 
 | Item | Status |
 |---|---|
-| Audit + EDA reviewed | Complete |
-| Features | Complete |
-| Segmentation | Complete; weak separation recorded |
-| Recommender | Complete; chronological holdout evaluation regenerated |
-| Tests | Complete; 9 tests passing |
-| Streamlit app | Complete; local at http://localhost:8501 |
-| README | Complete |
-| Paper / report | Complete; report outline created |
-| Executive summary | Complete |
-| GitHub repo public | Complete |
-| App deployed | Complete |
-| Video A | Not Started |
-| Video B | Not Started |
-| explain_my_project.md + cheat sheet | Complete |
+| Audit + EDA reviewed | Complete (`seed=2026`, 500 shuffle & pair reps, legends fixed) |
+| Features | Complete (OLS `learning_depth_index`, duplicate `advanced_share` removed, explicit `"Tie"` labels) |
+| Segmentation | Complete (24 core features, `k=3` silhouette `0.109`; redundant-activity inflation to `0.189` logged) |
+| Recommender | Complete (random, rating, popularity, and category-personalized evaluated; `category_match_rate` renamed) |
+| Tests | Complete (31 passed locally via Python 3.12 `.venv`; Ruff clean) |
+| Dependency audit | 1 upstream unfixed transitive CVE (`pillow 13.0.0`, `CVE-2026-137940`; unreachable in EduPro) |
+| Streamlit app | Complete and verified locally (`AppTest` + HTTP `200 ok` on `http://127.0.0.1:8501`) |
+| README | Complete and synced to regenerated outputs |
+| Paper / report | Complete; `EduPro_Project_Report.docx` regenerated dynamically from CSVs |
+| Executive summary | Complete and synced |
+| CI workflow | Added (`.github/workflows/ci.yml`: Ruff, pytest, `pip-audit`) |
+| GitHub repo public | Complete (local updates not yet committed/pushed to `origin/master`) |
+| App deployed | Needs re-verify after committing/pushing latest local updates |
+| Video A | Not Started (owner task) |
+| Video B | Not Started (owner task) |
+| explain_my_project.md + cheat sheet | Complete (cheat sheet synced) |
 | All 5 links public | Not Started |
 | Submission README and data guide | Complete |
-| Public project report (Markdown) | Complete |
-| App screenshots | Complete |
-| Pinned requirements and environment template | Complete |
-| Secret and public PII scan | Completed |
-| Video recording guidance | Complete |
+| Public project report (Markdown) | Complete and synced |
+| App screenshots | Present (consider recapturing after pushing updated 4-metric evidence tab) |
+| Split pinned requirements (`requirements.txt` + `requirements-dev.txt`) | Complete |
+| Secret and public PII scan | Completed (0 leaks) |
+| Video recording guidance | Complete and synced |
 
-## Phase 1 checkpoint
+## Current verified checkpoint
 
-- State review created: `docs/state_review.md`
-- Decision log created: `docs/decisions.md`
-- Existing scripts and reports have been classified.
-- Raw data and scripts have not been moved or modified yet.
-
-## Current implementation checkpoint
-
-- PII-free learner features generated at `data/processed/learner_features.csv`.
-- Repeat-learner clusters generated at `data/processed/learner_clusters.csv`; silhouette score is 0.195.
-- Cluster profile saved at `reports/cluster_profile.csv`.
-- Recommender implementation and chronological holdout evaluation are underway.
+- PII-free learner features regenerated at `data/processed/learner_features.csv` (OLS `learning_depth_index`, no `advanced_share`, explicit `"Tie"` handling for 1,015/1,380 category ties and 554/1,380 level ties).
+- Repeat-learner clusters regenerated at `data/processed/learner_clusters.csv` using 24 non-redundant core features (`segment_status` column replaces `confidence`); `k=3` silhouette is `0.109` (Agglomerative `0.101`, mean seed-stability ARI `0.991`).
+- Cluster profile and metadata regenerated at `reports/cluster_profile.csv` and `reports/cluster_metadata.csv` (largest-remainder percentages sum to exactly `100.00%`).
+- Recommender evaluation, uncertainty, and temporal splits regenerated with `Uniform-random (expected)` and `Rating` baselines.
+- Word report `docs/EduPro_Project_Report.docx` regenerated dynamically from saved CSVs.
+- Local `.venv` rebuilt on Python 3.12.10; `31` pytest tests pass; `ruff check` passes.

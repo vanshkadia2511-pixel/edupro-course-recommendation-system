@@ -34,7 +34,7 @@ No database is used. Data is stored in CSV files under `data/`.
 - Low-confidence popularity fallback for learners with fewer than two enrolments.
 - Provisional category-personalized ranking for repeat learners.
 - Learning history tab with course name, category, level and transaction date.
-- Suggested learning-path sequence based on Beginner, Intermediate and Advanced recommendations.
+- Course-level catalogue labels displayed beside recommendations, without validated prerequisites or progression.
 - Offline model evidence tab with saved holdout metrics.
 
 ## 6. Technology stack
@@ -88,20 +88,28 @@ Database design is not applicable: data is stored in CSV files, with no database
 
 ## 9. Segmentation and recommender results
 
-Repeat learner features were standardized and grouped with fixed seed `2026`. The resulting three-cluster model had a silhouette score of approximately `0.195`, indicating weak separation. Hierarchical validation at k=3 produced a silhouette score of approximately `0.175`. Cluster inertia and silhouette values were also saved for k=2 through k=6. The clusters are presented as descriptive groups, not reliable learner identities.
+Repeat learner features (24 non-redundant core columns; exact duplicate `advanced_share` and redundant activity counts `distinct_courses`, `category_diversity`, and `average_courses_per_category` excluded) were standardized and grouped with fixed seed `2026`. The resulting three-cluster model had a silhouette score of `0.109` (Calinski-Harabasz `133.73`, Davies-Bouldin `2.91`), indicating weak separation. Agglomerative validation at `k=3` produced `0.101`, and K-means seed stability across 5 seeds (10 pairwise comparisons) averaged ARI `0.991` (min `0.977`). For transparency, `reports/clustering_redundancy_impact.csv` retains the 27-feature comparison showing that including redundant activity counts inflates silhouette from `0.109` to `0.189` (`ARI = 0.970`). The clusters are labelled via `segment_status` (`repeat_assigned` vs `insufficient_history`) and presented as descriptive groups, not reliable learner identities.
 
 The chronological evaluator held out the latest eligible enrolment and used only earlier events for history and popularity.
 
-The saved 766-user holdout report contains:
+The saved 766-user holdout report contains (cutoff 10):
 
-- Popularity hit rate at cutoff 5: `9.53%`.
-- Popularity hit rate at cutoff 10: `18.67%`.
-- Category-personalized hit rate at cutoff 5: `9.79%`.
-- Category-personalized hit rate at cutoff 10: `22.06%`.
-- Category-personalized precision@10: `0.0221`.
-- Category-personalized mean reciprocal rank at cutoff 10: `0.063`.
+- `Uniform-random (expected)` hit rate: `19.529%` (hit@5 `9.764%`, MRR@10 `0.057200`).
+- `Rating` hit rate: `17.493%` (hit@5 `9.008%`, MRR@10 `0.050777`).
+- `Popularity` hit rate: `20.366%` (hit@5 `11.358%`, MRR@10 `0.059734`).
+- `Category-personalized` hit rate: `21.671%` (hit@5 `10.574%`, precision@10 `0.021671`, MRR@10 `0.066263`).
+
+The latest-holdout paired difference (`Category-personalized` minus `Popularity` at cutoff 10) was `+1.305 percentage points`. The 95% bootstrap interval was `-2.219` to `+4.961` pp, and the exact two-sided McNemar p-value was `0.529` (`107` vs `97` discordant hits).
+
+Repeated calendar temporal splits at cutoff 10 were negative on all 4 splits (`-6.364`, `-0.528`, `-1.945`, and `-0.785` percentage points across March, June, September, and December 2025). `category_match_rate` replaces `category_match_lift_proxy` and measures raw mean category overlap, not lift over baseline.
 
 These are offline predictive values, not real-world outcome guarantees.
+
+The saved 766-user holdout evaluates category-personalized ranking against popularity, rating, and uniform-random baselines. It does not validate the app's optional cluster-specific popularity or 20-similar-learner ranking components (which the Streamlit app does not invoke).
+
+The following claim remains unverified:
+
+- Live learner engagement or completion lift.
 
 ## 10. Screenshots
 
@@ -120,25 +128,25 @@ Automated tests cover PII-free feature output, learner IDs, excluded courses, sp
 The verified test command was:
 
 ```powershell
-& '.\.venv\Scripts\python.exe' -m pytest -q
+& '.\.venv\Scripts\python.exe' -m pytest -v
 ```
 
-The verified result was `7 passed`.
+The automated verification suite passes 31 tests across features (including OLS `learning_depth_index`, strict date parsing, and tie handling), modeling, recommendation edge cases, baselines, uncertainty, temporal splits, clustering stability, redundancy impact, cluster metadata, and app contracts. `ruff check app src scripts tests` passes with zero issues.
 
-The app was also started locally and HTTP readiness returned `200` at `http://127.0.0.1:8501`.
+The app was also verified via Streamlit `AppTest` (0 exceptions, 0 deprecation warnings) and live HTTP readiness returned `200 ok` at `http://127.0.0.1:8501`.
 
 ## 12. Limitations
 
-- Learner choices show limited preference structure.
-- Clustering separation is weak.
-- The category-personalized model provides only a modest cutoff-10 improvement over popularity.
+- Learner choices show limited preference structure (`seed=2026`, 500 shuffle reps).
+- Clustering separation is weak (`0.109` on 24 non-redundant core features).
+- The category-personalized model provides only a non-significant cutoff-10 difference over popularity (`p = 0.529`) and was negative on 4/4 calendar temporal splits.
 - One-enrolment users receive popularity only and receive an explicit low-confidence warning.
+- `pip-audit` flags 1 upstream unfixed transitive CVE (`pillow 13.0.0`, `CVE-2026-137940`, `ImageMath` `INT32_MIN / -1` divide overflow; not reachable in EduPro because no image uploads or `ImageMath` calls exist).
 - The app is not a real-time production system and has no database or authentication.
-- Public deployment remains to be verified with an external Streamlit Community Cloud URL.
 
 ## 13. Deployment
 
-The app is publicly deployed at https://vanshkadia2511-pixel-edupro-course-recommendation-appapp-9pbtht.streamlit.app/ and is independently accessible without authentication. It was verified with HTTP `200` and the deployed interface rendered the learner selection and recommendation workflow.
+The repository's Streamlit deployment URL is https://vanshkadia2511-pixel-edupro-course-recommendation-appapp-9pbtht.streamlit.app/. Local audit fixes and regenerated artifacts have not yet been committed or pushed to `origin/master`; push and re-verify the live deployment (and Python version setting in Streamlit Cloud) before final sign-off.
 
 No credentials or environment variables are required.
 
@@ -146,10 +154,10 @@ No credentials or environment variables are required.
 
 | Deliverable | Status |
 |---|---|
-| GitHub repository | Public; complete |
-| Project README | Complete |
-| Project report | Complete as public Markdown |
-| Public deployment | Complete |
+| GitHub repository | Public (local updates pending commit/push) |
+| Project README | Complete and synced |
+| Project report | Complete as public Markdown + dynamically generated DOCX |
+| Public deployment | Re-verify after push |
 | Video A: deployed project demo | Not Started |
 | Video B: Unified Mentor experience | Not Started |
 

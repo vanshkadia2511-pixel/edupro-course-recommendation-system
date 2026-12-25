@@ -1,8 +1,8 @@
 # Project Decisions
 
-## Phase 1 status
+## Current status
 
-No modelling or seed decisions have been finalised. Existing findings are retained as baseline evidence only.
+All core modelling, seed, and narrative decisions are finalized and implemented in the regenerated pipeline (`scripts/00_reproduce.py`).
 
 ## Decision 1: Fixed seed
 
@@ -14,7 +14,7 @@ Options:
 
 Trade-off: no seed has a special statistical benefit. Reproducibility matters more than making a single seed "correct".
 
-Selected: `2026`, matching the project year. The owner chose this so all shuffle tests and randomised runs will be reproducible.
+Selected: `2026`, matching the project year. Applied consistently across `scripts/02_eda.py`, `src/modeling.py`, `src/recommender.py`, and `app/app.py` PCA projection.
 
 ## Decision 2: Scope of the existing light/power comparison
 
@@ -38,4 +38,4 @@ Options:
 
 Trade-off: a strong public app and a defensible paper should show both evidence quality and practical use rather than one-sided success.
 
-Status: Pending owner choice after segmentation and recommender results.
+Status: Implemented — narrative emphasizes **honest weak-signal evidence and confidence-aware recommendations** (showing `Uniform-random`, `Rating`, `Popularity`, and `Category-personalized` baselines, non-redundant clustering silhouette `0.109`, paired CI, McNemar `p = 0.529`, and 4/4 negative temporal splits) alongside EDA-only revenue concentration (`62.2%` from 454 power learners).

@@ -33,7 +33,7 @@ Repeat user-course pairs: 0
 Known catalogue anomalies
 Deep Learning: CR00028 | Machine Learning | Paid | 0.78; CR00049 | Artificial Intelligence | Paid | 415.51
 Natural Language Processing: CR00029 | Machine Learning; CR00047 | Artificial Intelligence
-Advanced Python level: Beginner
+Title-vs-level mismatches: CR00004 | Advanced Python | Beginner; CR00053 | React for Beginners | Advanced
 Paid courses below 5: CR00028 | Deep Learning | 0.78
 
 Demographics
@@ -41,4 +41,4 @@ Users aged 15-17: 433
 Teacher expertise matching course category: 0.411
 
 PII handling
-Excluded from final outputs: UserName, Email
+Excluded from final outputs: UserName, Email, TeacherName, PaymentMethod

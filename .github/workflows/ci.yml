@@ -27,7 +27,7 @@ jobs:
         run: ruff check app src scripts tests
 
       - name: Run tests
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: Audit runtime dependencies
-        run: pip-audit -r requirements.txt
+        run: python -m pip_audit -r requirements.txt

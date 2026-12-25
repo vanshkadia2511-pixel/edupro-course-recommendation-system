@@ -113,7 +113,7 @@ The following claim remains unverified:
 
 ## 10. Screenshots
 
-The uncropped screenshots below are captured from the live Streamlit Cloud deployment (light mode, `1440px` wide, commit `84427ad`).
+The uncropped screenshots below are captured from the live Streamlit Cloud deployment (light mode, `1440px` wide, commit `a2e309d`).
 
 ![Recommendations and paths tab](screenshots/app_overview.png)
 
@@ -148,7 +148,7 @@ The app was also verified via Streamlit `AppTest` (0 exceptions, 0 deprecation w
 
 ## 13. Deployment
 
-The repository's Streamlit deployment URL is https://vanshkadia2511-pixel-edupro-course-recommendation-appapp-9pbtht.streamlit.app/. Verified live on `2026-12-25` (serving commit `84427ad`, woken from inactivity sleep): all 4 tabs render cleanly with zero exceptions in light mode. The two minor UI issues observed on `84427ad` (dark-mode contrast and narrow sidebar metric truncation) have been fixed locally in `.streamlit/config.toml` and `app/app.py` and are pending push to `origin/master` and screenshot re-capture.
+The repository's Streamlit deployment URL is https://vanshkadia2511-pixel-edupro-course-recommendation-appapp-9pbtht.streamlit.app/. Verified live on `2026-12-25` (serving commit `a2e309d`): all 4 tabs render cleanly with zero exceptions in both light and emulated dark modes, with zero metric truncation (`labelTrunc: false`, `valueTrunc: false` across all 12 metrics).
 
 No credentials or environment variables are required.
 
@@ -156,10 +156,10 @@ No credentials or environment variables are required.
 
 | Deliverable | Status |
 |---|---|
-| GitHub repository | Public (`origin/master` at `84427ad`) |
+| GitHub repository | Public (`origin/master` at `a2e309d`) |
 | Project README | Complete and synced |
 | Project report | Complete as public Markdown + dynamically generated DOCX |
-| Public deployment | Verified live (`2026-12-25`, commit `84427ad`; dark-mode contrast & metric truncation noted) |
+| Public deployment | Verified live (`2026-12-25`, commit `a2e309d`, light & emulated dark mode verified) |
 | Video A: deployed project demo | Not Started |
 | Video B: Unified Mentor experience | Not Started |
 

@@ -13,15 +13,15 @@
 | Paper / report | Complete; `EduPro_Project_Report.docx` regenerated dynamically from CSVs |
 | Executive summary | Complete and synced |
 | CI workflow | Added (`.github/workflows/ci.yml`: Ruff, pytest, `pip-audit`) |
-| GitHub repo public | Complete (`origin/master` at `84427ad`; doc/screenshot updates local) |
-| App deployed | Verified live (`2026-12-25`, commit `84427ad`, all 4 tabs render cleanly in light mode); dark-mode contrast & sidebar metric truncation fixed locally pending push & re-capture |
+| GitHub repo public | Complete (`origin/master` updated to `a2e309d` with UI fixes and fresh screenshots) |
+| App deployed | Verified live (`2026-12-25`, commit `a2e309d`, all 4 tabs render cleanly in light and emulated dark modes; 0 metric truncations) |
 | Video A | Not Started (owner task) |
 | Video B | Not Started (owner task) |
 | explain_my_project.md + cheat sheet | Complete (cheat sheet synced) |
 | All 5 links public | Not Started |
 | Submission README and data guide | Complete |
 | Public project report (Markdown) | Complete and synced |
-| App screenshots | Complete (4 uncropped live PNGs captured in `docs/screenshots/`: overview, history, segments, evidence) |
+| App screenshots | Complete (4 uncropped live PNGs captured from `a2e309d` in `docs/screenshots/`: overview, history, segments, evidence) |
 | Split pinned requirements (`requirements.txt` + `requirements-dev.txt`) | Complete |
 | Secret and public PII scan | Completed (0 leaks) |
 | Video recording guidance | Complete and synced |

@@ -17,7 +17,7 @@ Audits 10,000 course enrolments across 3,000 learners, tests whether preference 
 
 </div>
 
-> **Transparency note:** `docs/data_source_and_privacy.md` describes the underlying platform dataset as synthetic. The live Streamlit Cloud URL was woken from inactivity sleep and verified on `2026-12-25` (serving commit `84427ad`, all 4 tabs rendering cleanly in light mode with zero exceptions).
+> **Transparency note:** `docs/data_source_and_privacy.md` describes the underlying platform dataset as synthetic. The live Streamlit Cloud URL was redeployed and verified on `2026-12-25` (serving commit `a2e309d`, all 4 tabs rendering cleanly with zero exceptions in both light and emulated dark modes).
 
 ---
 
@@ -35,7 +35,7 @@ Uncropped live Streamlit Cloud captures from `docs/screenshots/` (light mode, `1
 | ![Segments and comparison tab showing segment cards, bar charts, Elbow/Silhouette, and 2D PCA](docs/screenshots/app_segments.png) | ![Model evidence tab showing 4-metric holdout cards, strategy comparison, bootstrap CI, and temporal splits](docs/screenshots/app_evidence.png) |
 | Side-by-side segment cards, Elbow/Silhouette validation, and 2D PCA projection | Cutoff-10 baselines, client-brief strategy comparison, uncertainty table, and temporal splits |
 
-> **UI note (verified on live app):** Two minor visual polish issues exist in the deployed build (`84427ad`): (1) hardcoded light card/caption CSS lacked explicit dark text colors in dark-mode browsers, and (2) narrow 2-column sidebar metric cards truncated labels/values (`Enrolme...`, `Avg/cate...`, and `3...` for `394.26`; `Female` also truncated at `768–1024px`). Both are fixed locally (`.streamlit/config.toml` sets `[theme] base = "light"`, explicit `#1c2822` text colors were added to cards/metrics with the hardcoded caption override removed, and sidebar columns plus profile/expander metrics use responsive sizing and label wrapping); push to `origin/master` and re-capture `docs/screenshots/` to update the live app. Screenshots above were captured from `84427ad` in light mode.
+> **UI verification (`a2e309d`):** Live Streamlit Cloud enforces `[theme] base = "light"` in `.streamlit/config.toml` with explicit `#1c2822` card/metric text colors and responsive sidebar metric sizing/wrapping (`Avg / category`, `394.26` unclipped). Verified on `2026-12-25` across all 12 metrics under emulated dark mode (`labelTrunc: false`, `valueTrunc: false`). Screenshots above were captured directly from live commit `a2e309d`.
 
 **Key dataset pattern at a glance:**
 
@@ -533,7 +533,7 @@ Run locally via Python `3.12.10` `.venv`:
 ## Deployment and Demo
 
 - **GitHub Repository:** `https://github.com/vanshkadia2511-pixel/edupro-course-recommendation-system` (read from `.git/config`)
-- **Public Streamlit URL:** `https://vanshkadia2511-pixel-edupro-course-recommendation-appapp-9pbtht.streamlit.app/` (`VERIFIED` on `2026-12-25` at commit `84427ad` — woken from inactivity sleep; all 4 tabs load with zero exceptions in light mode; minor dark-mode contrast and sidebar metric truncation issues noted under [Project Preview](#project-preview))
+- **Public Streamlit URL:** `https://vanshkadia2511-pixel-edupro-course-recommendation-appapp-9pbtht.streamlit.app/` (`VERIFIED` on `2026-12-25` at commit `a2e309d` — all 4 tabs load with zero exceptions; verified in both light and emulated dark modes with zero metric truncation)
 - **Demo Credentials:** None required. Select any `Learner ID` (try `U00001` for sparse fallback and `U00003` for a repeat learner).
 - **Submission Video Links:** `[NEEDS INPUT]` — pending owner recording (`docs/STATUS.md` lists Video A and Video B as not started).
 
@@ -552,7 +552,6 @@ Run locally via Python `3.12.10` `.venv`:
 
 ### Planned / Recommended Future Improvements
 
-- Push the local dark-mode contrast and sidebar metric layout fixes (`.streamlit/config.toml`, `app/app.py`) to `origin/master`, verify the redeployed Streamlit Cloud build, and re-capture `docs/screenshots/`.
 - Clean or standardize flagged catalogue metadata with platform owners.
 - Evaluate the unused cluster-popularity and 20-learner similarity branches in `src/recommender.py` on chronological holdouts before enabling them in the app.
 - Add richer interaction logs (time on course, completion, quiz scores, explicit interests) if deployed on a real platform.

@@ -535,7 +535,9 @@ Run locally via Python `3.12.10` `.venv`:
 - **GitHub Repository:** `https://github.com/vanshkadia2511-pixel/edupro-course-recommendation-system` (read from `.git/config`)
 - **Public Streamlit URL:** `https://vanshkadia2511-pixel-edupro-course-recommendation-appapp-9pbtht.streamlit.app/` (`VERIFIED` on `2026-12-25` at commit `a2e309d` — all 4 tabs load with zero exceptions; verified in both light and emulated dark modes with zero metric truncation)
 - **Demo Credentials:** None required. Select any `Learner ID` (try `U00001` for sparse fallback and `U00003` for a repeat learner).
-- **Submission Video Links:** `[NEEDS INPUT]` — pending owner recording (`docs/STATUS.md` lists Video A and Video B as not started).
+- **Submission Video Links (publicly accessible, checked logged-out on `2026-12-25`):**
+  - **Part A — Project Demo (`demonstration.mp4`):** `https://drive.google.com/file/d/1UqY7R7NssJFinjP1OpUnZcTi5VEAbfgl/view?usp=drive_link` (`VERIFIED` public access; player was still loading/buffering at 7s during automated check)
+  - **Part B — Unified Mentor Feedback (`Feedback.mp4`):** `https://drive.google.com/file/d/1pWQXUzlPkfSkHhwy-g4Vd5TRAII5JSQl/view?usp=drive_link` (`VERIFIED` public access & preview play button ready)
 
 ---
 

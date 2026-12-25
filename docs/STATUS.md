@@ -15,10 +15,10 @@
 | CI workflow | Added (`.github/workflows/ci.yml`: Ruff, pytest, `pip-audit`) |
 | GitHub repo public | Complete (`origin/master` updated to `a2e309d` with UI fixes and fresh screenshots) |
 | App deployed | Verified live (`2026-12-25`, commit `a2e309d`, all 4 tabs render cleanly in light and emulated dark modes; 0 metric truncations) |
-| Video A | Not Started (owner task) |
-| Video B | Not Started (owner task) |
+| Video A | Complete (`demonstration.mp4` — public Google Drive link verified logged-out `2026-12-25`; player buffering at 7s check) |
+| Video B | Complete (`Feedback.mp4` — public Google Drive link & play button verified logged-out `2026-12-25`) |
 | explain_my_project.md + cheat sheet | Complete (cheat sheet synced) |
-| All 5 links public | Not Started |
+| All 5 links public | Repo, Streamlit Cloud, Part A, and Part B verified publicly accessible (`2026-12-25`); confirm Drive playback finishes on `demonstration.mp4` |
 | Submission README and data guide | Complete |
 | Public project report (Markdown) | Complete and synced |
 | App screenshots | Complete (4 uncropped live PNGs captured from `a2e309d` in `docs/screenshots/`: overview, history, segments, evidence) |

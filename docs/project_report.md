@@ -160,8 +160,8 @@ No credentials or environment variables are required.
 | Project README | Complete and synced |
 | Project report | Complete as public Markdown + dynamically generated DOCX |
 | Public deployment | Verified live (`2026-12-25`, commit `a2e309d`, light & emulated dark mode verified) |
-| Video A: deployed project demo | Not Started |
-| Video B: Unified Mentor experience | Not Started |
+| Video A: deployed project demo | Complete — [demonstration.mp4](https://drive.google.com/file/d/1UqY7R7NssJFinjP1OpUnZcTi5VEAbfgl/view?usp=drive_link) (public access verified logged-out `2026-12-25`) |
+| Video B: Unified Mentor experience | Complete — [Feedback.mp4](https://drive.google.com/file/d/1pWQXUzlPkfSkHhwy-g4Vd5TRAII5JSQl/view?usp=drive_link) (public access & play button verified logged-out `2026-12-25`) |
 
 ## 15. AI and authorship
 

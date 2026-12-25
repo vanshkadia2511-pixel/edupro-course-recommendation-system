@@ -64,7 +64,7 @@ Do not state that you completed experiences or gained skills unless they happene
 
 ## Public-link verification
 
-- Part A link:
-- Part B link:
+- Part A link (`demonstration.mp4`): https://drive.google.com/file/d/1UqY7R7NssJFinjP1OpUnZcTi5VEAbfgl/view?usp=drive_link *(public access verified logged-out `2026-12-25`; player was still buffering at 7s during automated check)*
+- Part B link (`Feedback.mp4`): https://drive.google.com/file/d/1pWQXUzlPkfSkHhwy-g4Vd5TRAII5JSQl/view?usp=drive_link *(public access and preview play button verified logged-out `2026-12-25`)*
 - Open each link in a private/incognito browser while logged out.
 - Confirm both videos play fully and are not restricted to the owner's account.

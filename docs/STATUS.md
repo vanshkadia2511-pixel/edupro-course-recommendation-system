@@ -6,22 +6,22 @@
 | Features | Complete (OLS `learning_depth_index`, duplicate `advanced_share` removed, explicit `"Tie"` labels) |
 | Segmentation | Complete (24 core features, `k=3` silhouette `0.109`; redundant-activity inflation to `0.189` logged) |
 | Recommender | Complete (random, rating, popularity, and category-personalized evaluated; `category_match_rate` renamed) |
-| Tests | Complete (37 passed locally via Python 3.12 `.venv` and on GitHub Actions CI; Ruff clean) |
+| Tests | Complete (38 passed locally via Python 3.12 `.venv`; 37 on GitHub Actions CI at `84427ad`; Ruff clean) |
 | Dependency audit | 1 upstream unfixed transitive CVE (`pillow 13.0.0`, `CVE-2026-137940`, no fix version yet); temporarily ignored in `.github/workflows/ci.yml` via `--ignore-vuln CVE-2026-137940` |
 | Streamlit app | Complete and verified locally (`AppTest` + HTTP `200 ok` on `http://127.0.0.1:8501`) |
 | README | Complete and synced to regenerated outputs |
 | Paper / report | Complete; `EduPro_Project_Report.docx` regenerated dynamically from CSVs |
 | Executive summary | Complete and synced |
 | CI workflow | Added (`.github/workflows/ci.yml`: Ruff, pytest, `pip-audit`) |
-| GitHub repo public | Complete (local updates not yet committed/pushed to `origin/master`) |
-| App deployed | Needs re-verify after committing/pushing latest local updates |
+| GitHub repo public | Complete (`origin/master` at `84427ad`; doc/screenshot updates local) |
+| App deployed | Verified live (`2026-12-25`, commit `84427ad`, all 4 tabs render cleanly in light mode); dark-mode contrast & sidebar metric truncation fixed locally pending push & re-capture |
 | Video A | Not Started (owner task) |
 | Video B | Not Started (owner task) |
 | explain_my_project.md + cheat sheet | Complete (cheat sheet synced) |
 | All 5 links public | Not Started |
 | Submission README and data guide | Complete |
 | Public project report (Markdown) | Complete and synced |
-| App screenshots | Present (consider recapturing after pushing updated 4-metric evidence tab) |
+| App screenshots | Complete (4 uncropped live PNGs captured in `docs/screenshots/`: overview, history, segments, evidence) |
 | Split pinned requirements (`requirements.txt` + `requirements-dev.txt`) | Complete |
 | Secret and public PII scan | Completed (0 leaks) |
 | Video recording guidance | Complete and synced |

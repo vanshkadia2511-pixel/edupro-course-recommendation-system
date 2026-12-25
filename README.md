@@ -13,24 +13,29 @@ Audits 10,000 course enrolments across 3,000 learners, tests whether preference 
 ![Data](https://img.shields.io/badge/Data-PII--Free%20CSVs-2E7D32)
 ![License](https://img.shields.io/badge/License-None%20(All%20Rights%20Reserved)-607D8B)
 
-[Repository](https://github.com/vanshkadia2511-pixel/edupro-course-recommendation-system) · [Live Demo (re-verify after push)](#deployment-and-demo) · [Quick Start](#installation-and-quick-start) · [Model Results](#results-and-insights) · [Limitations](#limitations-and-future-improvements)
+[Repository](https://github.com/vanshkadia2511-pixel/edupro-course-recommendation-system) · [Live Demo](https://vanshkadia2511-pixel-edupro-course-recommendation-appapp-9pbtht.streamlit.app/) · [Quick Start](#installation-and-quick-start) · [Model Results](#results-and-insights) · [Limitations](#limitations-and-future-improvements)
 
 </div>
 
-> **Transparency note:** `docs/data_source_and_privacy.md` describes the underlying platform dataset as synthetic. Local updates in this workspace have not yet been pushed to `origin/master`, and the public Streamlit Cloud URL was not re-checked in this session.
+> **Transparency note:** `docs/data_source_and_privacy.md` describes the underlying platform dataset as synthetic. The live Streamlit Cloud URL was woken from inactivity sleep and verified on `2026-12-25` (serving commit `84427ad`, all 4 tabs rendering cleanly in light mode with zero exceptions).
 
 ---
 
 ## Project Preview
 
-Existing app screenshots from `docs/screenshots/` (no credentials required):
+Uncropped live Streamlit Cloud captures from `docs/screenshots/` (light mode, `1440px` wide, no credentials required):
 
-| Recommendations Tab (Sparse Learner) | Learning History Tab | Model Evidence Tab |
-| :---: | :---: | :---: |
-| ![Recommendations tab showing U00001 low-confidence popularity fallback](docs/screenshots/app_overview.png) | ![Learning history tab showing U00001 enrolment in Data Encryption](docs/screenshots/app_history.png) | ![Model evidence tab showing offline holdout hit-rate metrics](docs/screenshots/app_evidence.png) |
-| Low-confidence fallback warning for `U00001` (1 enrolment) | Course name, category, level, and enrolment date | Offline chronological holdout comparison cards |
+| Recommendations & Paths Tab (Sparse Learner) | Learning History Tab |
+| :---: | :---: |
+| ![Recommendations and paths tab showing U00001 low-confidence popularity fallback](docs/screenshots/app_overview.png) | ![Learning history tab showing U00001 enrolment in Data Encryption and mini-charts](docs/screenshots/app_history.png) |
+| Low-confidence fallback warning, glass-box reasons, and sidebar controls | Enrolment history table plus category and level bar charts |
 
-> **Screenshot note:** These three captures are cropped on the right/bottom edges and predate the updated 4-metric `Model evidence` view and the `Segments` tab. See the [screenshot checklist](#screenshots-and-assets-status) in the README validation notes.
+| Segments & Comparison Tab | Model Evidence Tab |
+| :---: | :---: |
+| ![Segments and comparison tab showing segment cards, bar charts, Elbow/Silhouette, and 2D PCA](docs/screenshots/app_segments.png) | ![Model evidence tab showing 4-metric holdout cards, strategy comparison, bootstrap CI, and temporal splits](docs/screenshots/app_evidence.png) |
+| Side-by-side segment cards, Elbow/Silhouette validation, and 2D PCA projection | Cutoff-10 baselines, client-brief strategy comparison, uncertainty table, and temporal splits |
+
+> **UI note (verified on live app):** Two minor visual polish issues exist in the deployed build (`84427ad`): (1) hardcoded light card/caption CSS lacked explicit dark text colors in dark-mode browsers, and (2) narrow 2-column sidebar metric cards truncated labels/values (`Enrolme...`, `Avg/cate...`, and `3...` for `394.26`; `Female` also truncated at `768–1024px`). Both are fixed locally (`.streamlit/config.toml` sets `[theme] base = "light"`, explicit `#1c2822` text colors were added to cards/metrics with the hardcoded caption override removed, and sidebar columns plus profile/expander metrics use responsive sizing and label wrapping); push to `origin/master` and re-capture `docs/screenshots/` to update the live app. Screenshots above were captured from `84427ad` in light mode.
 
 **Key dataset pattern at a glance:**
 
@@ -94,7 +99,7 @@ Every requirement from the supplied EduPro client brief (referencing **Unified M
 | Learner profile explorer (all 9 features) & assigned segment | `app/app.py` sidebar expander + segment badge | `IMPLEMENTED` |
 | Cluster visualization dashboard & segment comparison panels | `app/app.py` `Segments & comparison` tab (cards, bar charts, Elbow/Silhouette, 2D PCA) | `IMPLEMENTED` |
 | Recommended learning paths + level/category filters | `build_learning_path()` + `Ranked list` / `Learning path` toggle + filters in `app/app.py` | `IMPLEMENTED` |
-| Research paper, live Streamlit dashboard, Gov't executive summary | `docs/project_report.md`, `docs/EduPro_Project_Report.docx`, `app/app.py`, `docs/executive_summary.md` | `IMPLEMENTED` *(live URL re-verify after push)* |
+| Research paper, live Streamlit dashboard, Gov't executive summary | `docs/project_report.md`, `docs/EduPro_Project_Report.docx`, `app/app.py`, `docs/executive_summary.md` | `IMPLEMENTED` *(live URL verified)* |
 
 ---
 
@@ -239,7 +244,7 @@ edupro-course-recommendation-system/
 │   ├── raw/                            # PII-free source CSVs (Users, Courses, Transactions, Teachers)
 │   └── processed/                      # Generated PII-free Users, learner_features, learner_clusters
 ├── docs/
-│   ├── screenshots/                    # App preview PNGs (app_overview, app_history, app_evidence)
+│   ├── screenshots/                    # 4 uncropped live PNGs (overview, history, segments, evidence)
 │   ├── STATUS.md                       # Project status checklist and checkpoint summary
 │   ├── data_source_and_privacy.md      # Provenance, privacy boundaries, ownership note
 │   ├── decisions.md                    # Fixed seed (2026), tier scope, narrative decisions
@@ -516,7 +521,7 @@ Run locally via Python `3.12.10` `.venv`:
 
 | Check | Command | Status |
 | :--- | :--- | :--- |
-| Automated test suite (10 files) | `pytest -q` | **`TESTED` — `37 passed, 1 warning in 42.72s`** (warning: `PytestCacheWarning`, `[WinError 5]` creating `.pytest_cache/v/cache`) |
+| Automated test suite (10 files) | `pytest -q` | **`TESTED` — `38 passed, 1 warning`** (warning: `PytestCacheWarning`, `[WinError 5]` creating `.pytest_cache/v/cache`) |
 | Linting | `ruff check app src scripts tests` | **`TESTED` — `All checks passed!`** |
 | Streamlit `AppTest` smoke check | `AppTest.from_file("app/app.py")` | **`TESTED` — `0` exceptions** in default mode and in `Hybrid Cluster-Aware` + `Learning path` view |
 | Dependency audit | `python -m pip_audit -r requirements.txt` | **`TESTED` — `1` unfixed upstream transitive CVE (`pillow 13.0.0`, `CVE-2026-137940`, no fix version yet)**; temporarily ignored in CI via `--ignore-vuln CVE-2026-137940` so new CVEs still fail the build |
@@ -528,7 +533,7 @@ Run locally via Python `3.12.10` `.venv`:
 ## Deployment and Demo
 
 - **GitHub Repository:** `https://github.com/vanshkadia2511-pixel/edupro-course-recommendation-system` (read from `.git/config`)
-- **Public Streamlit URL:** `https://vanshkadia2511-pixel-edupro-course-recommendation-appapp-9pbtht.streamlit.app/` (`UNVERIFIED` in this session — re-verify after committing/pushing local updates and confirming Python `3.12` in Streamlit Cloud Advanced Settings)
+- **Public Streamlit URL:** `https://vanshkadia2511-pixel-edupro-course-recommendation-appapp-9pbtht.streamlit.app/` (`VERIFIED` on `2026-12-25` at commit `84427ad` — woken from inactivity sleep; all 4 tabs load with zero exceptions in light mode; minor dark-mode contrast and sidebar metric truncation issues noted under [Project Preview](#project-preview))
 - **Demo Credentials:** None required. Select any `Learner ID` (try `U00001` for sparse fallback and `U00003` for a repeat learner).
 - **Submission Video Links:** `[NEEDS INPUT]` — pending owner recording (`docs/STATUS.md` lists Video A and Video B as not started).
 
@@ -547,7 +552,7 @@ Run locally via Python `3.12.10` `.venv`:
 
 ### Planned / Recommended Future Improvements
 
-- Re-capture uncropped screenshots showing all 4 tabs (including `Segments` and the updated 4-metric `Model evidence` cards).
+- Push the local dark-mode contrast and sidebar metric layout fixes (`.streamlit/config.toml`, `app/app.py`) to `origin/master`, verify the redeployed Streamlit Cloud build, and re-capture `docs/screenshots/`.
 - Clean or standardize flagged catalogue metadata with platform owners.
 - Evaluate the unused cluster-popularity and 20-learner similarity branches in `src/recommender.py` on chronological holdouts before enabling them in the app.
 - Add richer interaction logs (time on course, completion, quiz scores, explicit interests) if deployed on a real platform.

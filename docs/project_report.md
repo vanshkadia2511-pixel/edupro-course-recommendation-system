@@ -113,11 +113,13 @@ The following claim remains unverified:
 
 ## 10. Screenshots
 
-The screenshots below are from the running Streamlit app.
+The uncropped screenshots below are captured from the live Streamlit Cloud deployment (light mode, `1440px` wide, commit `84427ad`).
 
-![Recommendations and confidence state](screenshots/app_overview.png)
+![Recommendations and paths tab](screenshots/app_overview.png)
 
 ![Learning history tab](screenshots/app_history.png)
+
+![Segments and comparison tab](screenshots/app_segments.png)
 
 ![Offline model evidence tab](screenshots/app_evidence.png)
 
@@ -146,7 +148,7 @@ The app was also verified via Streamlit `AppTest` (0 exceptions, 0 deprecation w
 
 ## 13. Deployment
 
-The repository's Streamlit deployment URL is https://vanshkadia2511-pixel-edupro-course-recommendation-appapp-9pbtht.streamlit.app/. Local audit fixes and regenerated artifacts have not yet been committed or pushed to `origin/master`; push and re-verify the live deployment (and Python version setting in Streamlit Cloud) before final sign-off.
+The repository's Streamlit deployment URL is https://vanshkadia2511-pixel-edupro-course-recommendation-appapp-9pbtht.streamlit.app/. Verified live on `2026-12-25` (serving commit `84427ad`, woken from inactivity sleep): all 4 tabs render cleanly with zero exceptions in light mode. The two minor UI issues observed on `84427ad` (dark-mode contrast and narrow sidebar metric truncation) have been fixed locally in `.streamlit/config.toml` and `app/app.py` and are pending push to `origin/master` and screenshot re-capture.
 
 No credentials or environment variables are required.
 
@@ -154,10 +156,10 @@ No credentials or environment variables are required.
 
 | Deliverable | Status |
 |---|---|
-| GitHub repository | Public (local updates pending commit/push) |
+| GitHub repository | Public (`origin/master` at `84427ad`) |
 | Project README | Complete and synced |
 | Project report | Complete as public Markdown + dynamically generated DOCX |
-| Public deployment | Re-verify after push |
+| Public deployment | Verified live (`2026-12-25`, commit `84427ad`; dark-mode contrast & metric truncation noted) |
 | Video A: deployed project demo | Not Started |
 | Video B: Unified Mentor experience | Not Started |
 

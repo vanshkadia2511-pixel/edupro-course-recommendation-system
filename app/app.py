@@ -172,11 +172,46 @@ st.markdown(
       .block-container { max-width: 1220px; padding-top: 2.0rem; }
       [data-testid="stMetric"] {
         background: #f4f7f5; border: 1px solid #dfe6e1;
-        border-radius: 8px; padding: 12px;
+        border-radius: 8px; padding: 12px; color: #1c2822;
+      }
+      [data-testid="stMetricLabel"],
+      [data-testid="stMetricLabel"] p,
+      [data-testid="stMetricValue"],
+      [data-testid="stMetricValue"] div {
+        color: #1c2822;
+      }
+      [data-testid="stMetricValue"] {
+        font-size: clamp(1.35rem, 2.5vw, 2.1rem);
+      }
+      .st-key-learner_profile_metrics [data-testid="stMetric"],
+      [data-testid="stExpander"] [data-testid="stMetric"] {
+        padding: 8px 9px;
+      }
+      .st-key-learner_profile_metrics [data-testid="stMetricLabel"] [data-testid="stMarkdownContainer"],
+      [data-testid="stExpander"] [data-testid="stMetricLabel"] [data-testid="stMarkdownContainer"] {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        overflow-wrap: break-word;
+      }
+      .st-key-learner_profile_metrics [data-testid="stMetricLabel"] p,
+      [data-testid="stExpander"] [data-testid="stMetricLabel"] p {
+        font-size: clamp(0.72rem, 1.0vw, 0.80rem);
+        line-height: 1.25;
+        white-space: normal;
+      }
+      .st-key-learner_profile_metrics [data-testid="stMetricValue"],
+      [data-testid="stExpander"] [data-testid="stMetricValue"] {
+        font-size: clamp(1.0rem, 1.6vw, 1.35rem);
+      }
+      .st-key-learner_profile_metrics [data-testid="stMetricValue"] div,
+      [data-testid="stExpander"] [data-testid="stMetricValue"] div {
+        font-size: inherit;
       }
       .course-card {
         border: 1px solid #dfe6e1; border-radius: 8px;
         padding: 15px 16px; margin-bottom: 10px; background: white;
+        color: #1c2822;
       }
       .muted { color: #5c6b63; font-size: 0.92rem; }
       .reason {
@@ -190,9 +225,9 @@ st.markdown(
       .segment-card {
         border: 1px solid #dfe6e1; border-radius: 10px;
         padding: 14px; background: #fafcfb; margin-bottom: 10px;
+        color: #1c2822;
       }
       .course-card strong, .segment-card strong { color: #12372a; }
-      [data-testid="stCaptionContainer"] { color: #526159; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -204,7 +239,7 @@ st.caption(
     "model evidence (PII-free CSVs; zero names or emails loaded)"
 )
 
-left, right = st.columns([1, 3], gap="large")
+left, right = st.columns([1.2, 2.8], gap="medium")
 
 with left:
     st.subheader("Learner profile explorer")
@@ -223,11 +258,12 @@ with left:
     gender_missing = pd.isna(learner["Gender"]) or str(learner["Gender"]).strip() == ""
     if pd.isna(age_value) or gender_missing:
         st.warning("Some learner context is unavailable.")
-    c1, c2 = st.columns(2)
-    if not pd.isna(age_value):
-        c1.metric("Age", int(age_value))
-    if not gender_missing:
-        c2.metric("Gender", str(learner["Gender"]))
+    with st.container(key="learner_profile_metrics"):
+        c1, c2 = st.columns(2)
+        if not pd.isna(age_value):
+            c1.metric("Age", int(age_value))
+        if not gender_missing:
+            c2.metric("Gender", str(learner["Gender"]))
 
     if learner_cluster_matches.empty or pd.isna(learner_cluster_matches.iloc[0]["cluster"]):
         st.info("No descriptive segment: cluster data is unavailable")
@@ -247,7 +283,7 @@ with left:
             f_left, f_right = st.columns(2)
             f_left.metric("Enrolments", int(profile_row.get("enrolment_count", 0)))
             f_right.metric(
-                "Avg/category",
+                "Avg / category",
                 f"{float(profile_row.get('average_courses_per_category', 0.0)):.2f}",
             )
             f_left.metric(

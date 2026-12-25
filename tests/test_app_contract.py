@@ -67,3 +67,20 @@ def test_app_escapes_course_card_html_and_orders_page_config():
     assert "pd.errors.EmptyDataError" in app_source
     assert 'pd.isna(learner_cluster_matches.iloc[0]["cluster"])' in app_source
     assert "StandardScaler" not in app_source
+
+
+def test_app_theme_contrast_and_sidebar_metrics():
+    config_text = (ROOT / ".streamlit" / "config.toml").read_text(encoding="utf-8")
+    app_source = (ROOT / "app" / "app.py").read_text(encoding="utf-8")
+
+    assert "[theme]" in config_text
+    assert 'base = "light"' in config_text
+    assert '[data-testid="stMetricLabel"]' in app_source
+    assert '[data-testid="stMetricValue"]' in app_source
+    assert "color: #1c2822;" in app_source
+    assert '[data-testid="stCaptionContainer"]' not in app_source
+    assert 'st.container(key="learner_profile_metrics")' in app_source
+    assert ".st-key-learner_profile_metrics" in app_source
+    assert '[data-testid="stExpander"] [data-testid="stMetric"]' in app_source
+    assert "white-space: normal;" in app_source
+    assert "st.columns([1.2, 2.8]" in app_source

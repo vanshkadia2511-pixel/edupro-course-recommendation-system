@@ -6,8 +6,8 @@
 | Features | Complete (OLS `learning_depth_index`, duplicate `advanced_share` removed, explicit `"Tie"` labels) |
 | Segmentation | Complete (24 core features, `k=3` silhouette `0.109`; redundant-activity inflation to `0.189` logged) |
 | Recommender | Complete (random, rating, popularity, and category-personalized evaluated; `category_match_rate` renamed) |
-| Tests | Complete (31 passed locally via Python 3.12 `.venv`; Ruff clean) |
-| Dependency audit | 1 upstream unfixed transitive CVE (`pillow 13.0.0`, `CVE-2026-137940`; unreachable in EduPro) |
+| Tests | Complete (37 passed locally via Python 3.12 `.venv` and on GitHub Actions CI; Ruff clean) |
+| Dependency audit | 1 upstream unfixed transitive CVE (`pillow 13.0.0`, `CVE-2026-137940`, no fix version yet); temporarily ignored in `.github/workflows/ci.yml` via `--ignore-vuln CVE-2026-137940` |
 | Streamlit app | Complete and verified locally (`AppTest` + HTTP `200 ok` on `http://127.0.0.1:8501`) |
 | README | Complete and synced to regenerated outputs |
 | Paper / report | Complete; `EduPro_Project_Report.docx` regenerated dynamically from CSVs |

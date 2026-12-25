@@ -519,8 +519,8 @@ Run locally via Python `3.12.10` `.venv`:
 | Automated test suite (10 files) | `pytest -q` | **`TESTED` — `37 passed, 1 warning in 42.72s`** (warning: `PytestCacheWarning`, `[WinError 5]` creating `.pytest_cache/v/cache`) |
 | Linting | `ruff check app src scripts tests` | **`TESTED` — `All checks passed!`** |
 | Streamlit `AppTest` smoke check | `AppTest.from_file("app/app.py")` | **`TESTED` — `0` exceptions** in default mode and in `Hybrid Cluster-Aware` + `Learning path` view |
-| Dependency audit | `pip-audit -r requirements.txt` | **`UNVERIFIED` in this session** — `docs/STATUS.md` and `docs/release_preparation.md` record 1 prior upstream transitive CVE (`pillow 13.0.0`, `CVE-2026-137940`) |
-| GitHub Actions CI | `.github/workflows/ci.yml` | **`IMPLEMENTED` locally**; remote execution status `UNVERIFIED` |
+| Dependency audit | `python -m pip_audit -r requirements.txt` | **`TESTED` — `1` unfixed upstream transitive CVE (`pillow 13.0.0`, `CVE-2026-137940`, no fix version yet)**; temporarily ignored in CI via `--ignore-vuln CVE-2026-137940` so new CVEs still fail the build |
+| GitHub Actions CI | `.github/workflows/ci.yml` | **`VERIFIED` — Ruff & all 37 tests pass on Python `3.12.16` (`ubuntu-latest`)**; temporarily ignores `CVE-2026-137940` (disclosed above) |
 | App contract checks | `tests/test_app_contract.py` | Included in pytest run: verifies HTML escaping (incl. reason/warning text), `page_config` order, default evaluated-only mode, opt-in hybrid caveats, and `width="stretch"` |
 
 ---
